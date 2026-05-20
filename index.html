@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0"/>
+<title>上美团 玩密室/剧本杀 · 六一惊喜买赠</title>
+<style>
+/* KV主色：暖黄金 · 系统字体无乱码 */
+:root{
+  --y1:#FFD84D; --y2:#FFC200; --y3:#FF9500;
+  --bg:#FFFBEE; --bg2:#FFF8E0;
+  --ink:#1A1200; --brown:#7A4F00; --muted:#A07820;
+  --bd:rgba(255,200,0,0.28); --bds:rgba(255,165,0,0.5);
+  --red:#FF3B30; --green:#34C759;
+  --sh:rgba(255,180,0,0.15);
+  --kfc:#E4002B;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+body{
+  background:#F5EFC8;
+  min-height:100vh;
+  display:flex; flex-direction:column; align-items:center;
+  padding:36px 20px 80px;
+  font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;
+  background-image:
+    radial-gradient(ellipse 80% 40% at 50% 0%,rgba(255,216,77,0.4) 0%,transparent 60%),
+    url("data:image/svg+xml,%3Csvg width='48' height='48' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='24' cy='24' r='1.5' fill='%23FFC200' fill-opacity='0.12'/%3E%3C/svg%3E");
+}
+
+.page-hd{text-align:center;margin-bottom:26px;}
+.page-hd h1{font-size:11px;letter-spacing:4px;color:var(--brown);font-weight:600;text-transform:uppercase;margin-bottom:4px;}
+.page-hd p{font-size:11px;color:var(--muted);letter-spacing:2px;}
+
+.stage{display:flex;align-items:flex-start;gap:20px;max-width:1100px;width:100%;}
+
+/* 侧边说明卡 */
+.side{flex:1;min-width:0;display:flex;flex-direction:column;gap:11px;}
+.side.L{padding-top:56px;}
+.side.R{padding-top:190px;}
+.ec{background:rgba(255,255,255,0.85);border:1.5px solid var(--bd);border-radius:14px;padding:14px 15px;position:relative;backdrop-filter:blur(8px);transition:border-color .25s,box-shadow .25s,transform .2s;}
+.ec:hover{border-color:var(--bds);box-shadow:0 4px 18px var(--sh);transform:translateY(-1px);}
+.ec.ar::after{content:'→';position:absolute;right:-16px;top:50%;transform:translateY(-50%);color:var(--y2);font-size:14px;}
+.ec.al::after{content:'←';position:absolute;left:-16px;top:50%;transform:translateY(-50%);color:var(--y2);font-size:14px;}
+.etag{display:inline-flex;align-items:center;background:rgba(255,216,77,0.2);border:1px solid rgba(255,194,0,0.4);color:var(--brown);font-size:9px;font-weight:700;padding:2px 7px;border-radius:9px;letter-spacing:1px;margin-bottom:6px;}
+.etitle{font-size:12px;font-weight:700;color:var(--ink);letter-spacing:.5px;margin-bottom:4px;}
+.edesc{font-size:11px;color:var(--muted);line-height:1.85;}
+.erew{margin-top:8px;padding:7px 10px;background:rgba(255,216,77,0.15);border-left:3px solid var(--y2);border-radius:0 6px 6px 0;font-size:10px;color:var(--brown);line-height:1.9;}
+.erew strong{color:var(--y3);display:block;margin-bottom:2px;font-size:11px;}
+
+/* 手机外壳 */
+.phone{
+  flex-shrink:0;width:375px;position:relative;
+  background:linear-gradient(170deg,#1C1600,#0D0A00);
+  border-radius:52px;
+  border:1.5px solid rgba(255,255,255,0.08);
+  box-shadow:0 0 0 1px rgba(0,0,0,0.7),0 48px 96px rgba(0,0,0,0.55),inset 0 1px 0 rgba(255,255,255,0.06),0 0 70px rgba(255,194,0,0.18);
+  padding:14px 8px 10px;
+}
+.pbr{position:absolute;right:-3px;top:130px;width:3px;height:62px;background:#181000;border-radius:0 3px 3px 0;}
+.pbl1{position:absolute;left:-3px;top:108px;width:3px;height:34px;background:#181000;border-radius:3px 0 0 3px;}
+.pbl2{position:absolute;left:-3px;top:156px;width:3px;height:58px;background:#181000;border-radius:3px 0 0 3px;}
+.pbl3{position:absolute;left:-3px;top:228px;width:3px;height:58px;background:#181000;border-radius:3px 0 0 3px;}
+.notch{width:124px;height:32px;background:#060400;border-radius:0 0 20px 20px;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;gap:7px;}
+.ncam{width:10px;height:10px;border-radius:50%;background:#0E0A00;border:1.5px solid #1A1400;}
+.nsen{width:46px;height:5px;border-radius:3px;background:#0E0A00;}
+.pstat{display:flex;justify-content:space-between;align-items:center;padding:0 20px 8px;font-size:11px;color:rgba(255,255,255,0.38);}
+.stime{font-weight:700;color:rgba(255,255,255,0.65);}
+.sicons{display:flex;gap:4px;align-items:center;}
+.pscr{width:100%;height:720px;border-radius:32px;overflow:hidden;background:var(--bg);}
+.pinner{width:100%;height:100%;overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;}
+.pinner::-webkit-scrollbar{display:none;}
+.phome{width:112px;height:4px;background:rgba(255,255,255,0.18);border-radius:2px;margin:10px auto 0;}
+
+/* 导航栏 */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,251,238,0.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,200,0,0.2);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;}
+.nav-back{font-size:18px;color:var(--ink);width:32px;height:32px;display:flex;align-items:center;justify-content:center;}
+.nav-title{font-size:12px;font-weight:700;color:var(--ink);letter-spacing:.5px;}
+.nav-share{font-size:10px;color:var(--brown);font-weight:700;letter-spacing:1px;background:rgba(255,216,77,0.25);border:1px solid rgba(255,194,0,0.4);padding:4px 10px;border-radius:11px;}
+
+/* ══ HERO KV 图片区 ══ */
+.hero{position:relative;overflow:hidden;padding:0;}
+.hero-kv{width:100%;display:block;position:relative;}
+/* KV主图直接铺满 */
+.kv-img{width:100%;display:block;object-fit:cover;}
+
+/* 标签行 */
+.hero-tags{padding:10px 14px;display:flex;gap:7px;flex-wrap:wrap;background:linear-gradient(180deg,#FF8C00,#FF7800);}
+.htag{display:inline-flex;align-items:center;gap:3px;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.35);color:#fff;font-size:9px;font-weight:700;padding:3px 9px;border-radius:10px;letter-spacing:.5px;}
+
+/* ══ 券包组件（紧凑版） ══ */
+.coupack{background:#fff;border:1.5px solid var(--bd);border-radius:14px;overflow:hidden;margin-bottom:14px;box-shadow:0 3px 14px var(--sh);}
+.coupack-hd{background:linear-gradient(135deg,#FF6000,#E4002B);padding:10px 14px;position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;}
+.coupack-hd::before{content:'';position:absolute;right:-20px;top:-20px;width:80px;height:80px;background:radial-gradient(circle,rgba(255,255,255,0.15),transparent 70%);}
+.cpk-hd-l{flex:1;position:relative;z-index:1;}
+.cpk-tag{font-size:8px;color:rgba(255,255,255,0.75);letter-spacing:1.5px;margin-bottom:2px;}
+.cpk-title{font-size:15px;font-weight:900;color:#fff;line-height:1.3;}
+.cpk-sub{font-size:8px;color:rgba(255,255,255,0.75);margin-top:2px;}
+.cpk-hd-ico{font-size:32px;opacity:.85;flex-shrink:0;}
+/* 券包横排3列 */
+.cpk-body{padding:10px 12px;}
+.cpk-list{display:flex;gap:6px;margin-bottom:10px;}
+.cpk-item{flex:1;border-radius:9px;overflow:hidden;box-shadow:0 1px 5px rgba(255,140,0,0.12);display:flex;flex-direction:column;}
+.cpk-left{background:linear-gradient(160deg,#E4002B,#FF6600);text-align:center;padding:8px 4px 6px;position:relative;flex-shrink:0;}
+.cpk-left::after{content:'';position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);width:10px;height:10px;background:#fff;border-radius:50%;z-index:2;}
+.cpk-amt{font-size:20px;font-weight:900;color:#fff;line-height:1;}
+.cpk-amt sub{font-size:9px;vertical-align:baseline;}
+.cpk-cond{font-size:7.5px;color:rgba(255,255,255,0.8);margin-top:1px;}
+.cpk-right{flex:1;background:#fff;border:1.5px solid rgba(228,0,43,0.12);border-top:none;padding:8px 7px 7px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:5px;border-radius:0 0 9px 9px;}
+.cpk-r-info{width:100%;}
+.cpk-r-name{font-size:10px;font-weight:700;color:var(--ink);margin-bottom:1px;text-align:center;line-height:1.3;}
+.cpk-r-tag{font-size:7.5px;color:var(--muted);text-align:center;}
+.cpk-r-btn{font-size:9px;font-weight:800;color:var(--kfc);border:1.5px solid var(--kfc);padding:3px 8px;border-radius:7px;background:rgba(228,0,43,0.05);white-space:nowrap;cursor:default;}
+.cpk-get-btn{display:block;width:100%;background:linear-gradient(135deg,#E4002B,#FF6600);color:#fff;font-size:13px;font-weight:900;padding:11px;border-radius:9px;border:none;cursor:pointer;letter-spacing:1.5px;text-align:center;box-shadow:0 4px 14px rgba(228,0,43,0.3);position:relative;overflow:hidden;}
+.cpk-get-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent);animation:sweep 2s ease infinite;}
+.cpk-note{margin-top:7px;font-size:9px;color:var(--muted);text-align:center;}
+/* 领取成功态 */
+.cpk-item.got .cpk-left{background:linear-gradient(135deg,#ccc,#aaa);}
+.cpk-item.got .cpk-r-btn{color:#aaa;border-color:#ddd;background:#f5f5f5;}
+
+/* ══ 多奖品抽奖（紧凑版） ══ */
+.lottery{background:#fff;border:1.5px solid var(--bd);border-radius:14px;overflow:hidden;margin-bottom:14px;box-shadow:0 2px 14px var(--sh);}
+.lot-hd{background:linear-gradient(135deg,#1A1200,#4D2E00);padding:10px 14px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;}
+.lot-hd::before{content:'';position:absolute;right:-20px;top:-20px;width:80px;height:80px;background:radial-gradient(circle,rgba(255,216,77,0.25),transparent 70%);}
+.lot-hd-l{position:relative;z-index:1;}
+.lot-hd-tag{font-size:8px;color:rgba(255,216,77,0.6);letter-spacing:1.5px;margin-bottom:2px;}
+.lot-hd-val{font-size:14px;font-weight:900;color:var(--y1);line-height:1.3;}
+.lot-hd-sub{font-size:8px;color:rgba(255,200,0,0.5);margin-top:2px;}
+.lot-hd-ico{font-size:28px;flex-shrink:0;opacity:.8;}
+/* 奖品格子（紧凑） */
+.lot-grid{padding:10px 10px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;}
+.lot-cell{border-radius:8px;padding:7px 4px;text-align:center;border:1.5px solid var(--bd);background:var(--bg2);position:relative;cursor:pointer;transition:transform .15s,box-shadow .15s;}
+.lot-cell:hover{transform:translateY(-1px);box-shadow:0 3px 10px var(--sh);}
+.lot-cell.highlight{background:linear-gradient(135deg,#FFF8D0,#FFE87A);border-color:var(--y2);box-shadow:0 0 10px rgba(255,216,77,0.5);}
+.lot-cell.center-btn{background:linear-gradient(135deg,var(--y2),var(--y3));border-color:var(--y3);cursor:pointer;}
+.lot-ico{font-size:18px;margin-bottom:3px;}
+.lot-name{font-size:8px;font-weight:700;color:var(--ink);line-height:1.35;}
+.lot-prob{font-size:7.5px;color:var(--muted);margin-top:1px;}
+.lot-cell.center-btn .lot-name{color:#fff;font-size:9.5px;font-weight:900;}
+.lot-cell.center-btn .lot-prob{color:rgba(255,255,255,0.7);}
+/* 剩余次数 */
+.lot-meta{padding:8px 12px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--bd);margin-top:7px;}
+.lot-remain{font-size:9.5px;color:var(--muted);}
+.lot-remain b{color:var(--kfc);font-size:11px;}
+.lot-rule{font-size:9px;color:var(--y3);}
+.lot-body{padding-bottom:4px;}
+/* 中奖弹出层 */
+.lot-win{display:none;position:absolute;inset:0;background:rgba(26,18,0,0.85);border-radius:12px;flex-direction:column;align-items:center;justify-content:center;z-index:20;}
+.lot-win.show{display:flex;}
+.lot-win-ico{font-size:44px;margin-bottom:7px;animation:winpop .4s cubic-bezier(.34,1.56,.64,1) forwards;}
+@keyframes winpop{from{transform:scale(0) rotate(-20deg)}to{transform:scale(1) rotate(0)}}
+.lot-win-t{font-size:15px;font-weight:900;color:var(--y1);margin-bottom:4px;}
+.lot-win-sub{font-size:11px;color:rgba(255,216,77,0.7);margin-bottom:12px;}
+.lot-win-close{background:var(--y2);color:#1A1200;font-size:12px;font-weight:900;padding:7px 22px;border-radius:18px;border:none;cursor:pointer;}
+
+/* ══ 限时抢购券 ══ */
+.flash-coup{margin:0 14px 18px;border-radius:16px;overflow:hidden;box-shadow:0 6px 24px rgba(228,0,43,0.2);}
+.flash-hd{background:linear-gradient(135deg,#1A1200,#3D1A00);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;}
+.flash-hd-l{display:flex;align-items:center;gap:8px;}
+.flash-ico{font-size:18px;}
+.flash-title{font-size:13px;font-weight:900;color:var(--y1);}
+.flash-sub{font-size:9px;color:rgba(255,200,0,0.55);margin-top:1px;}
+.flash-cd{display:flex;align-items:center;gap:3px;}
+.fcdn{background:var(--y2);border-radius:4px;padding:3px 6px;font-size:13px;font-weight:900;color:#1A1200;min-width:24px;text-align:center;font-variant-numeric:tabular-nums;}
+.fcds{color:var(--y2);font-size:11px;font-weight:700;}
+/* 场次标签 */
+.flash-sessions{background:#2A1800;padding:8px 16px;display:flex;gap:8px;}
+.fsess{flex:1;text-align:center;padding:5px 8px;border-radius:7px;border:1px solid rgba(255,200,0,0.2);}
+.fsess.active{background:rgba(255,216,77,0.15);border-color:rgba(255,216,77,0.4);}
+.fsess-t{font-size:12px;font-weight:900;color:var(--y1);}
+.fsess-s{font-size:8px;color:rgba(255,200,0,0.5);margin-top:1px;}
+.fsess.active .fsess-s{color:rgba(255,216,77,0.8);}
+/* 主体券卡 */
+.flash-card{background:linear-gradient(135deg,#E4002B,#FF5500);padding:14px 16px;display:flex;align-items:center;gap:0;}
+.flash-price{text-align:center;flex-shrink:0;padding-right:14px;border-right:1px dashed rgba(255,255,255,0.25);}
+.flash-big{font-size:40px;font-weight:900;color:#fff;line-height:1;}
+.flash-big sub{font-size:14px;vertical-align:baseline;}
+.flash-cond{font-size:9px;color:rgba(255,255,255,0.7);margin-top:2px;}
+.flash-divv{flex-shrink:0;}
+.flash-info{flex:1;padding-left:14px;}
+.flash-name{font-size:13px;font-weight:800;color:#fff;margin-bottom:3px;}
+.flash-detail{font-size:9px;color:rgba(255,255,255,0.75);line-height:1.75;}
+.flash-stock{background:rgba(255,255,255,0.15);border-radius:16px;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;}
+.flash-stock-l{font-size:9px;color:rgba(255,255,255,0.8);}
+.flash-stock-l b{color:#fff;font-size:12px;}
+.flash-bar-wrap{width:100px;height:6px;background:rgba(255,255,255,0.2);border-radius:3px;overflow:hidden;}
+.flash-bar{height:100%;background:#fff;border-radius:3px;}
+.flash-btn-wrap{padding:10px 14px 12px;background:linear-gradient(135deg,#E4002B,#FF5500);}
+.flash-btn{display:block;width:100%;background:#fff;color:#E4002B;font-size:14px;font-weight:900;padding:12px;border-radius:10px;border:none;cursor:pointer;letter-spacing:2px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,0.15);}
+.flash-btn.waiting{background:rgba(255,255,255,0.3);color:rgba(255,255,255,0.6);cursor:not-allowed;}
+.flash-btn.sold{background:rgba(255,255,255,0.2);color:rgba(255,255,255,0.5);cursor:not-allowed;}
+
+/* 倒计时条 */
+.cdbar{background:#1A1200;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;}
+.cdbar-l{font-size:10px;color:rgba(255,255,255,0.5);letter-spacing:1px;}
+.cdbar-r{display:flex;align-items:center;gap:4px;}
+.cdn{background:var(--y1);border-radius:5px;padding:3px 7px;font-size:14px;font-weight:900;color:#1A1200;min-width:28px;text-align:center;font-variant-numeric:tabular-nums;}
+.cds{color:var(--y2);font-size:11px;font-weight:700;}
+
+/* 参与人数条 */
+.sbar{background:var(--bg2);border-bottom:1px solid var(--bd);padding:9px 14px;display:flex;align-items:center;gap:7px;font-size:10px;color:var(--muted);}
+.sav{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--y2),var(--y3));display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
+.sbar strong{color:var(--ink);}
+.cnt{color:var(--kfc);font-weight:700;}
+
+.dv{height:8px;background:linear-gradient(180deg,rgba(255,200,0,0.08),rgba(255,200,0,0.03));border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);}
+
+/* Section 通用 */
+.sec{padding:16px 14px;}
+.sechd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.secl{display:flex;align-items:center;gap:7px;}
+.secbar{width:4px;height:15px;background:linear-gradient(180deg,var(--y2),var(--y3));border-radius:2px;}
+.sectitle{font-size:14px;font-weight:800;color:var(--ink);letter-spacing:.5px;}
+.secmore{font-size:10px;color:var(--y3);}
+
+/* 步骤说明 */
+.steps-row{display:flex;gap:8px;margin-bottom:14px;}
+.step-item{flex:1;background:var(--bg2);border:1.5px solid var(--bd);border-radius:11px;padding:10px 8px;text-align:center;}
+.step-n{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--y1),var(--y2));color:#1A1200;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;}
+.step-t{font-size:10px;font-weight:700;color:var(--ink);margin-bottom:2px;}
+.step-d{font-size:8.5px;color:var(--muted);line-height:1.6;}
+
+/* ══ 核销大卡 ══ */
+.kvc{border-radius:16px;overflow:hidden;margin-bottom:14px;box-shadow:0 4px 20px rgba(255,140,0,0.2);}
+.kvc-top{background:linear-gradient(135deg,#E4002B,#FF4500);padding:18px 16px;position:relative;overflow:hidden;}
+.kvc-top::before{content:'';position:absolute;right:-30px;top:-30px;width:130px;height:130px;background:radial-gradient(circle,rgba(255,255,255,0.15),transparent 70%);}
+.kvc-top::after{content:'🍗';position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:52px;opacity:.9;}
+.kvc-badge{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.3);color:#fff;font-size:9px;font-weight:700;padding:2px 8px;border-radius:8px;letter-spacing:1px;margin-bottom:8px;position:relative;z-index:1;}
+.kvc-name{font-size:22px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:4px;position:relative;z-index:1;}
+.kvc-desc{font-size:10px;color:rgba(255,255,255,0.8);line-height:1.75;position:relative;z-index:1;}
+.kvc-bot{background:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;}
+.kvc-val{font-size:11px;color:var(--brown);}
+.kvc-val b{font-size:20px;color:var(--kfc);}
+.kvc-btn{background:linear-gradient(135deg,#E4002B,#FF6600);color:#fff;font-size:12px;font-weight:800;padding:10px 22px;border-radius:20px;border:none;cursor:pointer;letter-spacing:1px;box-shadow:0 4px 14px rgba(228,0,43,0.38);transition:.2s;}
+.kvc-btn:active{transform:scale(.96);}
+
+/* 小卡横滑 */
+.mrow{display:flex;gap:9px;overflow-x:auto;padding-bottom:3px;}
+.mrow::-webkit-scrollbar{display:none;}
+.mini{flex-shrink:0;width:118px;background:#fff;border:1.5px solid var(--bd);border-radius:12px;padding:12px 10px;text-align:center;}
+.mini-ico{font-size:26px;margin-bottom:5px;}
+.mini-name{font-size:11px;font-weight:700;color:var(--ink);margin-bottom:2px;}
+.mini-desc{font-size:8.5px;color:var(--muted);line-height:1.6;}
+.mini-tag{margin-top:6px;font-size:8px;color:var(--brown);background:rgba(255,216,77,0.25);border:1px solid rgba(255,194,0,0.4);padding:1px 6px;border-radius:6px;display:inline-block;font-weight:700;}
+
+/* ══ 抽奖板块 ══ */
+.lottbox{background:#fff;border:1.5px solid var(--bd);border-radius:16px;overflow:hidden;margin-bottom:14px;box-shadow:0 2px 16px var(--sh);}
+.lott-hd{background:linear-gradient(135deg,#1A1200,#3D2800);padding:16px;display:flex;align-items:center;gap:12px;position:relative;overflow:hidden;}
+.lott-hd::before{content:'';position:absolute;right:-20px;top:-20px;width:100px;height:100px;background:radial-gradient(circle,rgba(255,216,77,0.2),transparent 70%);}
+.lott-hd-ico{font-size:34px;flex-shrink:0;}
+.lott-hd-b{flex:1;}
+.lott-hd-tag{font-size:9px;color:rgba(255,216,77,0.6);letter-spacing:2px;margin-bottom:3px;}
+.lott-hd-val{font-size:15px;font-weight:900;color:var(--y1);line-height:1.4;}
+.lott-hd-sub{font-size:9px;color:rgba(255,200,0,0.5);margin-top:2px;}
+
+/* 奖品展示 */
+.prize-show{padding:14px 16px;background:linear-gradient(135deg,#FFF8E0,#FFFBEE);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:14px;}
+.prize-ico{font-size:40px;flex-shrink:0;}
+.prize-info{flex:1;}
+.prize-label{font-size:9px;color:var(--muted);letter-spacing:1px;margin-bottom:3px;}
+.prize-big{font-size:28px;font-weight:900;color:var(--kfc);line-height:1;}
+.prize-big sub{font-size:13px;vertical-align:baseline;}
+.prize-cond{font-size:9px;color:var(--brown);margin-top:2px;}
+.prize-note{font-size:9px;color:var(--green);font-weight:700;margin-top:3px;display:flex;align-items:center;gap:3px;}
+
+.lott-steps{padding:12px 14px;display:flex;flex-direction:column;gap:8px;}
+.lstep{display:flex;align-items:center;gap:10px;}
+.lstep-n{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--y1),var(--y2));color:#1A1200;font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.lstep-b{flex:1;}
+.lstep-t{font-size:11px;font-weight:700;color:var(--ink);}
+.lstep-d{font-size:9px;color:var(--muted);margin-top:1px;}
+
+.lott-btn{display:block;width:calc(100% - 28px);margin:0 14px 14px;background:linear-gradient(135deg,var(--y2),var(--y3));color:#1A1200;font-size:14px;font-weight:900;padding:13px;border-radius:12px;border:none;cursor:pointer;letter-spacing:2px;text-align:center;box-shadow:0 5px 18px rgba(255,165,0,0.35);position:relative;overflow:hidden;}
+.lott-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);animation:sweep 2.2s ease infinite;}
+@keyframes sweep{0%{left:-100%}60%{left:100%}100%{left:100%}}
+
+/* ══ 合作门店 ══ */
+.blist{display:flex;flex-direction:column;gap:9px;}
+.brand{background:#fff;border:1.5px solid var(--bd);border-radius:14px;padding:13px;display:flex;gap:10px;align-items:center;cursor:pointer;transition:box-shadow .2s,transform .15s;}
+.brand:hover{box-shadow:0 4px 16px var(--sh);transform:translateY(-1px);}
+.brk{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;flex-shrink:0;}
+.rk1{background:linear-gradient(135deg,#FFD84D,#FFC200);color:#1A1200;}
+.rk2{background:linear-gradient(135deg,#C8A000,#A07820);color:#fff;}
+.rk3{background:linear-gradient(135deg,#A07820,#7A5A00);color:#fff;}
+.rkn{background:rgba(255,200,0,0.15);border:1px solid var(--bd);color:var(--muted);}
+.bico{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#FFFBEE,#FFF0BB);border:1.5px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.binfo{flex:1;min-width:0;}
+.bn{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:1px;}
+.bd2{font-size:9px;color:var(--muted);margin-bottom:5px;}
+.btags{display:flex;gap:4px;flex-wrap:wrap;}
+.btag{font-size:8px;padding:1px 6px;border-radius:7px;background:rgba(255,216,77,0.2);border:1px solid rgba(255,194,0,0.35);color:var(--brown);font-weight:600;}
+.btag.r{background:rgba(228,0,43,0.07);border-color:rgba(228,0,43,0.2);color:var(--kfc);}
+.bscore{flex-shrink:0;text-align:center;}
+.bsv{font-size:17px;font-weight:900;color:var(--y3);line-height:1;}
+.bsl{font-size:8px;color:var(--muted);}
+
+/* ══ 到店福利板块 ══ */
+.storebox{background:#fff;border:1.5px solid var(--bd);border-radius:16px;overflow:hidden;margin-bottom:4px;}
+.store-hd{background:linear-gradient(135deg,#1A1200,#3D2800);padding:13px 15px;display:flex;align-items:center;gap:10px;}
+.store-hd-ico{font-size:26px;}
+.store-hd-t{font-size:13px;font-weight:800;color:var(--y1);}
+.store-hd-s{font-size:9px;color:rgba(255,200,0,0.55);margin-top:2px;}
+.store-list{padding:12px 14px;display:flex;flex-direction:column;gap:9px;}
+.sitem{display:flex;align-items:center;gap:10px;padding:9px 11px;background:var(--bg2);border:1.5px solid var(--bd);border-radius:10px;}
+.sitem-ico{font-size:20px;flex-shrink:0;}
+.sitem-b{flex:1;}
+.sitem-t{font-size:11px;font-weight:700;color:var(--ink);}
+.sitem-d{font-size:9px;color:var(--muted);margin-top:1px;line-height:1.5;}
+.sitem-tag{flex-shrink:0;font-size:8px;background:linear-gradient(135deg,var(--y1),var(--y2));color:#1A1200;font-weight:800;padding:2px 7px;border-radius:7px;}
+
+/* ══ 攻略内容 ══ */
+.cfeat{background:#fff;border:1.5px solid var(--bd);border-radius:14px;overflow:hidden;margin-bottom:11px;cursor:pointer;transition:box-shadow .2s;}
+.cfeat:hover{box-shadow:0 4px 16px var(--sh);}
+.cfimg{height:100px;background:linear-gradient(135deg,#FFE04A,#FFC200,#FF9500);display:flex;align-items:center;justify-content:center;font-size:48px;position:relative;overflow:hidden;}
+.cfimg::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(255,251,238,0.95) 0%,transparent 45%);}
+.cfhot{position:absolute;top:9px;left:9px;z-index:2;background:var(--kfc);color:#fff;font-size:9px;font-weight:700;padding:3px 9px;border-radius:9px;letter-spacing:1px;}
+.cfbody{padding:11px 13px 13px;}
+.cftitle{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:3px;line-height:1.45;}
+.cfsub{font-size:10px;color:var(--muted);line-height:1.7;}
+
+.artlist{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;border:1.5px solid var(--bd);}
+.art{background:#fff;padding:11px 13px;display:flex;align-items:center;gap:9px;cursor:pointer;transition:background .15s;}
+.art+.art{border-top:1px solid var(--bd);}
+.art:hover{background:var(--bg2);}
+.at{font-size:9px;font-weight:700;padding:2px 6px;border-radius:7px;letter-spacing:1px;flex-shrink:0;}
+.at1{background:rgba(228,0,43,0.1);border:1px solid rgba(228,0,43,0.25);color:var(--kfc);}
+.at2{background:rgba(255,216,77,0.2);border:1px solid rgba(255,194,0,0.3);color:var(--brown);}
+.at3{background:rgba(52,199,89,0.1);border:1px solid rgba(52,199,89,0.25);color:#1A7A3A;}
+.at4{background:rgba(122,79,0,0.1);border:1px solid rgba(122,79,0,0.2);color:var(--brown);}
+.atitle{flex:1;font-size:10.5px;font-weight:600;color:var(--ink);line-height:1.5;}
+.aread{flex-shrink:0;font-size:9px;color:var(--muted);}
+
+/* 底部券 */
+.btcoup{margin:0 14px 18px;background:linear-gradient(135deg,#E4002B,#FF6600);border-radius:16px;padding:16px 18px;display:flex;align-items:center;gap:14px;position:relative;overflow:hidden;box-shadow:0 6px 24px rgba(228,0,43,0.28);}
+.btcoup::before{content:'';position:absolute;right:-24px;top:-24px;width:110px;height:110px;background:radial-gradient(circle,rgba(255,255,255,0.15),transparent 70%);}
+.btcoup::after{content:'🎫';position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:40px;opacity:.3;}
+.bcp{text-align:center;flex-shrink:0;}
+.bcbig{font-size:44px;font-weight:900;line-height:1;color:#fff;}
+.bcbig sub{font-size:14px;vertical-align:baseline;font-weight:700;}
+.bccond{font-size:9px;color:rgba(255,255,255,0.65);margin-top:1px;}
+.bcdv{width:1px;height:48px;background:rgba(255,255,255,0.2);flex-shrink:0;}
+.bcinfo{flex:1;}
+.bcname{font-size:13px;font-weight:800;color:#fff;margin-bottom:3px;}
+.bcsub{font-size:9px;color:rgba(255,255,255,0.7);line-height:1.75;}
+.bcbtn{flex-shrink:0;background:#fff;color:var(--kfc);font-size:11px;font-weight:900;padding:9px 14px;border-radius:18px;border:none;cursor:pointer;letter-spacing:1px;box-shadow:0 3px 10px rgba(0,0,0,0.15);z-index:1;position:relative;}
+
+.footer{padding:14px 14px 70px;text-align:center;}
+.flogo{font-size:11px;letter-spacing:3px;color:var(--muted);}
+.fdv{width:40px;height:1px;background:var(--bd);margin:8px auto;}
+.ftxt{font-size:9px;color:rgba(122,79,0,0.4);line-height:2;}
+
+.float{position:sticky;bottom:0;left:0;right:0;z-index:100;padding:8px 14px 14px;background:linear-gradient(0deg,rgba(255,251,238,1) 55%,rgba(255,251,238,0) 100%);}
+.floatbtn{display:block;width:100%;background:linear-gradient(135deg,#E4002B,#FF6600);color:#fff;font-size:14px;font-weight:900;letter-spacing:1.5px;text-align:center;padding:14px;border-radius:12px;border:none;cursor:pointer;box-shadow:0 6px 22px rgba(228,0,43,0.38);position:relative;overflow:hidden;}
+.floatbtn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);animation:sweep 2.2s ease infinite;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:900px){
+  .stage{flex-direction:column;align-items:center;}
+  .side{width:100%;max-width:375px;padding-top:0!important;}
+  .ec.ar::after,.ec.al::after{display:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="page-hd">
+  <h1>上美团 · 玩密室/剧本杀 · 六一惊喜买赠</h1>
+  <p>美团·休闲玩乐 × KFC · 5.28–6.30 · 核销团单送肯德基4件套</p>
+</div>
+
+<div class="stage">
+
+<!-- ══ 左侧说明卡 ══ -->
+<div class="side L">
+
+  <div class="ec ar">
+    <div class="etag">板块一</div>
+    <div class="etitle">🍗 买赠核心权益</div>
+    <div class="edesc">C端核心利益点：在美团App购买合作门店密室/剧本杀团单，到店核销时即赠肯德基4件套，无需额外操作，购买即享。</div>
+    <div class="erew">
+      <strong>🎁 用户所得</strong>
+      到店核销团单 → 免费获赠KFC4件套<br>
+      无门槛 · 无需提前领取 · 到店出示即可<br>
+      活动时间：5.28 – 6.30
+    </div>
+  </div>
+
+  <div class="ec ar">
+    <div class="etag">板块二</div>
+    <div class="etitle">🎲 抽61元无门槛券</div>
+    <div class="edesc">用户在会场页参与六一抽奖，最高可得61元无门槛优惠券，可直接用于下单密室/剧本杀，叠加KFC买赠更划算。</div>
+    <div class="erew">
+      <strong>🎁 抽奖奖励</strong>
+      最高61元无门槛优惠券<br>
+      可直接抵扣密室/剧本杀订单金额<br>
+      中奖即自动发放至账户
+    </div>
+  </div>
+
+  <div class="ec ar">
+    <div class="etag">板块三</div>
+    <div class="etitle">🏆 精选合作门店</div>
+    <div class="edesc">展示参与活动的合作门店，用户直接进店核销即享KFC买赠。以口碑分排行增强信任，引导用户点击跳转门店详情页下单。</div>
+    <div class="erew">
+      <strong>🎁 用户所得</strong>
+      进任意合作门店核销 → 赠KFC4件套<br>
+      高口碑精选 · 六一限定活动期有效
+    </div>
+  </div>
+
+  <div class="ec ar">
+    <div class="etag">板块四</div>
+    <div class="etitle">🎉 到店专属福利</div>
+    <div class="edesc">到店后扫码可享专属权益：包括联名六一纪念品、KFC买赠核销指引、以及加入门店福利群获取更多优惠通知。全部从用户感知角度呈现。</div>
+    <div class="erew">
+      <strong>🎁 到店惊喜</strong>
+      联名六一纪念品（限量）<br>
+      KFC4件套到店核销指引<br>
+      扫码加入福利群 · 后续优惠先知道
+    </div>
+  </div>
+
+</div>
+
+<!-- ══ 手机主体 ══ -->
+<div class="phone">
+  <div class="pbr"></div><div class="pbl1"></div><div class="pbl2"></div><div class="pbl3"></div>
+  <div class="notch"><div class="ncam"></div><div class="nsen"></div><div class="ncam"></div></div>
+  <div class="pstat">
+    <span class="stime">9:41</span>
+    <div class="sicons">
+      <svg width="15" height="10" viewBox="0 0 16 10" fill="rgba(255,255,255,0.4)"><rect x="0" y="4" width="3" height="6" rx="1"/><rect x="4" y="2" width="3" height="8" rx="1"/><rect x="8" y="0" width="3" height="10" rx="1"/><rect x="12" y="0" width="3" height="10" rx="1" opacity="0.3"/></svg>
+      <svg width="13" height="10" viewBox="0 0 14 10" fill="rgba(255,255,255,0.4)"><path d="M7 2C4.5 2 2.3 3.2 1 5L7 10L13 5C11.7 3.2 9.5 2 7 2Z"/></svg>
+      <svg width="21" height="10" viewBox="0 0 22 10" fill="rgba(255,255,255,0.4)"><rect x="0" y="1" width="18" height="8" rx="2" stroke="rgba(255,255,255,0.35)" stroke-width="1" fill="none"/><rect x="1.5" y="2.5" width="13" height="5" rx="1"/><rect x="19" y="3" width="2" height="4" rx="1"/></svg>
+    </div>
+  </div>
+
+  <div class="pscr">
+  <div class="pinner" id="sc">
+
+    <div class="nav">
+      <div class="nav-back">‹</div>
+      <div class="nav-title">美团·休闲玩乐 惊喜买赠</div>
+      <div class="nav-share">分享</div>
+    </div>
+
+    <!-- ══ HERO KV ══ -->
+    <div class="hero">
+      <div class="hero-kv">
+        <!-- 直接使用上传的主KV图片 -->
+        <img class="kv-img" src="kv-main.png" alt="上美团 玩密室/剧本杀 惊喜买赠"/>
+      </div><!-- hero-kv end -->
+
+      <div class="hero-tags">
+        <div class="htag">📅 5.28–6.30</div>
+        <div class="htag">🍗 买密室赠KFC4件套</div>
+        <div class="htag">🎫 抽61元无门槛券</div>
+        <div class="htag">🎭 密室 / 剧本杀均可</div>
+      </div>
+    </div><!-- hero end -->
+
+    <div class="cdbar">
+      <div class="cdbar-l">⏰ 距活动结束</div>
+      <div class="cdbar-r">
+        <span class="cdn" id="cd-d">--</span><span class="cds">天</span>
+        <span class="cdn" id="cd-h">--</span><span class="cds">时</span>
+        <span class="cdn" id="cd-m">--</span><span class="cds">分</span>
+      </div>
+    </div>
+
+    <div class="sbar">
+      <div class="sav">🎉</div>
+      <span>已有 <span class="cnt">12,803</span> 人参与活动</span>
+      <span>·</span>
+      <span>六一限定 · 先到先得</span>
+    </div>
+
+    <div class="dv"></div>
+
+    <!-- ══ 板块一：密室券包 ══ -->
+    <div class="sec">
+      <div class="sechd">
+        <div class="secl"><div class="secbar"></div><div class="sectitle">🎁 六一密室券包</div></div>
+        <div class="secmore">一键领取 ›</div>
+      </div>
+
+      <div class="coupack" id="coupack">
+        <div class="coupack-hd">
+          <div class="cpk-tag">六一限定 · 密室/剧本杀专属</div>
+          <div class="cpk-title">惊喜券包<br>一键领全套</div>
+          <div class="cpk-sub">3张优惠券 · 总价值超¥120 · 一次全拿</div>
+        </div>
+        <div class="cpk-body">
+          <div class="cpk-list">
+            <div class="cpk-item" id="cpk0">
+              <div class="cpk-left">
+                <div class="cpk-amt"><sub>¥</sub>30</div>
+                <div class="cpk-cond">无门槛</div>
+              </div>
+              <div class="cpk-right">
+                <div class="cpk-r-info">
+                  <div class="cpk-r-name">密室无门槛券</div>
+                  <div class="cpk-r-tag">密室/剧本杀通用 · 5.28–6.30有效</div>
+                </div>
+                <div class="cpk-r-btn">待领取</div>
+              </div>
+            </div>
+            <div class="cpk-item" id="cpk1">
+              <div class="cpk-left">
+                <div class="cpk-amt"><sub>¥</sub>50</div>
+                <div class="cpk-cond">满150用</div>
+              </div>
+              <div class="cpk-right">
+                <div class="cpk-r-info">
+                  <div class="cpk-r-name">密室大额优惠券</div>
+                  <div class="cpk-r-tag">满150可用 · 周末节假日通用</div>
+                </div>
+                <div class="cpk-r-btn">待领取</div>
+              </div>
+            </div>
+            <div class="cpk-item" id="cpk2">
+              <div class="cpk-left">
+                <div class="cpk-amt"><sub>¥</sub>8</div>
+                <div class="cpk-cond">满30用</div>
+              </div>
+              <div class="cpk-right">
+                <div class="cpk-r-info">
+                  <div class="cpk-r-name">KFC抵扣券</div>
+                  <div class="cpk-r-tag">肯德基周边门店通用 · 到店核销</div>
+                </div>
+                <div class="cpk-r-btn">待领取</div>
+              </div>
+            </div>
+          </div>
+          <button class="cpk-get-btn" id="cpkBtn" onclick="getCoupack()">🎁 一键领取全套券包</button>
+          <div class="cpk-note" id="cpkNote">已有 <b style="color:var(--kfc)">4,821</b> 人领取 · 每人限领1次</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dv"></div>
+
+    <!-- ══ 板块二：多奖品抽奖 ══ -->
+    <div class="sec">
+      <div class="sechd">
+        <div class="secl"><div class="secbar"></div><div class="sectitle">🎰 六一好运大抽奖</div></div>
+        <div class="secmore">每日1次 ›</div>
+      </div>
+
+      <div class="lottery" style="position:relative;">
+        <div class="lot-hd">
+          <div class="lot-hd-tag">六一限定 · 每天免费抽1次</div>
+          <div class="lot-hd-val">最高赢 61元密室券 / 88元美团卡</div>
+          <div class="lot-hd-sub">充电宝使用权 · 惊喜好礼等你来</div>
+        </div>
+        <div class="lot-body">
+          <div class="lot-grid" id="lotGrid">
+            <!-- 格子1 -->
+            <div class="lot-cell" data-idx="0">
+              <div class="lot-ico">🎫</div>
+              <div class="lot-name">密室61元<br>无门槛券</div>
+              <div class="lot-prob">5%概率</div>
+            </div>
+            <!-- 格子2 -->
+            <div class="lot-cell" data-idx="1">
+              <div class="lot-ico">💳</div>
+              <div class="lot-name">美团卡<br>88元</div>
+              <div class="lot-prob">3%概率</div>
+            </div>
+            <!-- 格子3 -->
+            <div class="lot-cell" data-idx="2">
+              <div class="lot-ico">🔋</div>
+              <div class="lot-name">免费充电宝<br>使用权</div>
+              <div class="lot-prob">15%概率</div>
+            </div>
+            <!-- 格子4 -->
+            <div class="lot-cell" data-idx="3">
+              <div class="lot-ico">🎟️</div>
+              <div class="lot-name">密室10元<br>优惠券</div>
+              <div class="lot-prob">25%概率</div>
+            </div>
+            <!-- 格子5（抽奖按钮） -->
+            <div class="lot-cell center-btn" id="lotBtn" onclick="doLottery()">
+              <div class="lot-ico">🎲</div>
+              <div class="lot-name">立即<br>抽奖</div>
+              <div class="lot-prob">每日免费</div>
+            </div>
+            <!-- 格子6 -->
+            <div class="lot-cell" data-idx="5">
+              <div class="lot-ico">🍗</div>
+              <div class="lot-name">KFC优惠券<br>8元</div>
+              <div class="lot-prob">20%概率</div>
+            </div>
+            <!-- 格子7 -->
+            <div class="lot-cell" data-idx="6">
+              <div class="lot-ico">🎁</div>
+              <div class="lot-name">六一纪念品<br>1份</div>
+              <div class="lot-prob">10%概率</div>
+            </div>
+            <!-- 格子8 -->
+            <div class="lot-cell" data-idx="7">
+              <div class="lot-ico">😢</div>
+              <div class="lot-name">未中奖<br>明天再来</div>
+              <div class="lot-prob">22%概率</div>
+            </div>
+            <!-- 格子9 -->
+            <div class="lot-cell" data-idx="8">
+              <div class="lot-ico">☕</div>
+              <div class="lot-name">咖啡兑换券<br>1杯</div>
+              <div class="lot-prob">少量</div>
+            </div>
+          </div>
+          <div class="lot-meta">
+            <div class="lot-remain">今日剩余次数：<b id="lotRemain">1</b> 次</div>
+            <div class="lot-rule">规则说明 ›</div>
+          </div>
+        </div>
+        <!-- 中奖弹出层 -->
+        <div class="lot-win" id="lotWin">
+          <div class="lot-win-ico" id="lotWinIco">🎉</div>
+          <div class="lot-win-t" id="lotWinT">恭喜中奖！</div>
+          <div class="lot-win-sub" id="lotWinSub">奖品已发放至账户</div>
+          <button class="lot-win-close" onclick="closeWin()">查看奖品 →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dv"></div>
+
+    <!-- ══ 板块三：合作门店 ══ -->
+    <div class="sec">
+      <div class="sechd">
+        <div class="secl"><div class="secbar"></div><div class="sectitle">🏆 精选合作门店</div></div>
+        <div class="secmore">查看全部 ›</div>
+      </div>
+
+      <div class="blist">
+        <div class="brand">
+          <div class="brk rk1">1</div>
+          <div class="bico">🏯</div>
+          <div class="binfo">
+            <div class="bn">大侦探·城市旗舰馆</div>
+            <div class="bd2">沉浸演绎密室 · 人气爆款</div>
+            <div class="btags"><span class="btag r">赠KFC4件套</span><span class="btag">六一特惠</span></div>
+          </div>
+          <div class="bscore"><div class="bsv">9.8</div><div class="bsl">口碑分</div></div>
+        </div>
+        <div class="brand">
+          <div class="brk rk1">2</div>
+          <div class="bico">🔮</div>
+          <div class="binfo">
+            <div class="bn">密探城市·沉浸体验馆</div>
+            <div class="bd2">硬核推理密室 · 多人组团</div>
+            <div class="btags"><span class="btag r">赠KFC4件套</span><span class="btag">六一特惠</span></div>
+          </div>
+          <div class="bscore"><div class="bsv">9.7</div><div class="bsl">口碑分</div></div>
+        </div>
+        <div class="brand">
+          <div class="brk rk2">3</div>
+          <div class="bico">🎭</div>
+          <div class="binfo">
+            <div class="bn">东方密室·剧场版</div>
+            <div class="bd2">剧情推理 · 亲子友好</div>
+            <div class="btags"><span class="btag r">赠KFC4件套</span></div>
+          </div>
+          <div class="bscore"><div class="bsv">9.5</div><div class="bsl">口碑分</div></div>
+        </div>
+        <div class="brand">
+          <div class="brk rk3">4</div>
+          <div class="bico">📖</div>
+          <div class="binfo">
+            <div class="bn">剧本社·城市旗舰店</div>
+            <div class="bd2">热门剧本杀 · 多本可选</div>
+            <div class="btags"><span class="btag r">赠KFC4件套</span></div>
+          </div>
+          <div class="bscore"><div class="bsv">9.4</div><div class="bsl">口碑分</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dv"></div>
+
+    <!-- ══ 板块四：到店福利 ══ -->
+    <div class="sec">
+      <div class="sechd">
+        <div class="secl"><div class="secbar"></div><div class="sectitle">🎉 到店专属惊喜</div></div>
+        <div class="secmore">查看详情 ›</div>
+      </div>
+
+      <div class="storebox">
+        <div class="store-hd">
+          <div class="store-hd-ico">✨</div>
+          <div>
+            <div class="store-hd-t">到店解锁更多福利</div>
+            <div class="store-hd-s">六一限定 · 仅合作门店可享</div>
+          </div>
+        </div>
+        <div class="store-list">
+          <div class="sitem">
+            <div class="sitem-ico">🍗</div>
+            <div class="sitem-b">
+              <div class="sitem-t">核销团单即赠KFC4件套</div>
+              <div class="sitem-d">出示订单二维码，店员核销后现场领取<br>汉堡+薯条+鸡翅+饮料，一套全有</div>
+            </div>
+            <div class="sitem-tag">必领</div>
+          </div>
+          <div class="sitem">
+            <div class="sitem-ico">🎁</div>
+            <div class="sitem-b">
+              <div class="sitem-t">六一限定联名纪念品</div>
+              <div class="sitem-d">到店扫码领取六一限定小礼品<br>数量有限，先到先得</div>
+            </div>
+            <div class="sitem-tag">限量</div>
+          </div>
+          <div class="sitem">
+            <div class="sitem-ico">🔔</div>
+            <div class="sitem-b">
+              <div class="sitem-t">加入门店福利群</div>
+              <div class="sitem-d">扫码加入，抢先获取优惠活动通知<br>会员日、节假日专属折扣优先推送</div>
+            </div>
+            <div class="sitem-tag">推荐</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dv"></div>
+
+    <!-- ══ 板块五：攻略内容 ══ -->
+    <div class="sec">
+      <div class="sechd">
+        <div class="secl"><div class="secbar"></div><div class="sectitle">🎬 六一玩乐攻略</div></div>
+        <div class="secmore">更多内容 ›</div>
+      </div>
+
+      <div class="cfeat">
+        <div class="cfimg">
+          🎭
+          <div class="cfhot">🔥 六一热榜</div>
+        </div>
+        <div class="cfbody">
+          <div class="cftitle">六一玩密室+吃KFC全攻略：这10家最值！</div>
+          <div class="cfsub">密室×KFC六一限定，玩完闯关吃大餐，这个组合真的绝了</div>
+        </div>
+      </div>
+
+      <div class="artlist">
+        <div class="art">
+          <div class="at at1">攻略</div>
+          <div class="atitle">第一次玩密室，选什么难度最合适？</div>
+          <div class="aread">4.2万阅读</div>
+        </div>
+        <div class="art">
+          <div class="at at2">推荐</div>
+          <div class="atitle">买密室团单送KFC？这个六一活动真香</div>
+          <div class="aread">3.1万阅读</div>
+        </div>
+        <div class="art">
+          <div class="at at3">好评</div>
+          <div class="atitle">六一朋友聚会玩剧本杀，这几个本必选</div>
+          <div class="aread">2.6万阅读</div>
+        </div>
+        <div class="art">
+          <div class="at at4">城市</div>
+          <div class="atitle">北上广深六一密室地图 × KFC门店导航</div>
+          <div class="aread">6.3万阅读</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dv"></div>
+
+    <!-- 底部限时抢购券 -->
+    <div class="flash-coup" id="flashCoup">
+      <div class="flash-hd">
+        <div class="flash-hd-l">
+          <div class="flash-ico">⚡</div>
+          <div>
+            <div class="flash-title">限时抢购</div>
+            <div class="flash-sub">10:00 / 16:00 准时开抢 · 每日1000张</div>
+          </div>
+        </div>
+        <div class="flash-cd">
+          <span class="fcdn" id="fc-h">--</span><span class="fcds">:</span><span class="fcdn" id="fc-m">--</span><span class="fcds">:</span><span class="fcdn" id="fc-s">--</span>
+        </div>
+      </div>
+      <!-- 场次标签 -->
+      <div class="flash-sessions">
+        <div class="fsess" id="sess0">
+          <div class="fsess-t">10:00</div>
+          <div class="fsess-s" id="sess0s">上午场</div>
+        </div>
+        <div class="fsess" id="sess1">
+          <div class="fsess-t">16:00</div>
+          <div class="fsess-s" id="sess1s">下午场</div>
+        </div>
+      </div>
+      <!-- 主体券卡 -->
+      <div class="flash-card">
+        <div class="flash-price">
+          <div class="flash-big"><sub>¥</sub>30</div>
+          <div class="flash-cond">满30可用</div>
+        </div>
+        <div class="flash-info">
+          <div class="flash-name">密室/剧本杀专属优惠券</div>
+          <div class="flash-detail">全场通用 · 满30-30<br>密室/剧本杀全品类可用 · 5.28–6.30有效</div>
+        </div>
+      </div>
+      <!-- 库存进度 -->
+      <div class="flash-stock">
+        <div class="flash-stock-l">今日剩余 <b id="flashStock">247</b> 张</div>
+        <div class="flash-bar-wrap">
+          <div class="flash-bar" id="flashBar" style="width:24.7%"></div>
+        </div>
+      </div>
+      <div class="flash-btn-wrap">
+        <button class="flash-btn" id="flashBtn" onclick="doFlash()">⚡ 立即抢购</button>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="flogo">美团·休闲玩乐 × KFC · 2026</div>
+      <div class="fdv"></div>
+      <div class="ftxt">活动最终解释权归美团所有 · 5.28–6.30<br>权益详情以页面展示为准</div>
+    </div>
+
+    <div class="float">
+      <button class="floatbtn" onclick="toast('🍗 正在跳转合作门店…')">🍗 立即预订 · 到店赠KFC4件套</button>
+    </div>
+
+  </div>
+  </div>
+  <div class="phome"></div>
+</div>
+
+<!-- ══ 右侧说明卡 ══ -->
+<div class="side R">
+
+  <div class="ec al">
+    <div class="etag">板块一</div>
+    <div class="etitle">🎁 密室券包</div>
+    <div class="edesc">用户进场后第一步即可领取3张密室专属券（30元无门槛券+50元大额券+KFC抵扣券），降低用户下单门槛，实现首次转化。</div>
+    <div class="erew">
+      <strong>🎁 用户所得</strong>
+      ¥30无门槛券 + ¥50大额券<br>
+      KFC ¥8抵扣券<br>
+      一键领取 · 每人限1次
+    </div>
+  </div>
+
+  <div class="ec al">
+    <div class="etag">板块二</div>
+    <div class="etitle">🎰 好运大抽奖</div>
+    <div class="edesc">九宫格转盘式抽奖，每天免费一次，奖品涵盖61元密室券、88元美团卡、免费充电宝使用权等，高价值奖品制造惊喜感，推动活跃与传播。</div>
+    <div class="erew">
+      <strong>🏆 大奖奖品</strong>
+      密室61元无门槛券（5%）<br>
+      美团卡88元（3%）<br>
+      免费充电宝使用权（15%）
+    </div>
+  </div>
+
+  <div class="ec al">
+    <div class="etag">板块五</div>
+    <div class="etitle">🎬 六一玩乐攻略</div>
+    <div class="edesc">以用户视角的攻略内容承接兴趣流量，「第一次玩密室怎么选」「这几个本必选」等真实种草，引导用户从兴趣到下单。</div>
+    <div class="erew">
+      <strong>📖 内容价值</strong>
+      六一热榜攻略 · 真实用户种草<br>
+      密室/剧本杀选择指南 · 城市地图<br>
+      「刷到→下单→到店」完整链路
+    </div>
+  </div>
+
+  <div class="ec al">
+    <div class="etag">底部兜底</div>
+    <div class="etitle">⚡ 限时抢购</div>
+    <div class="edesc">每日10:00/16:00两场限时抢购，每次1000张满30-30优惠券，稀缺感+倒计时催促用户行动，临关注转购买的最后钩子。</div>
+    <div class="erew">
+      <strong>🎫 抢购权益</strong>
+      满30减30 · 相当于免费<br>
+      每日2场 · 每场1000张<br>
+      密室/剧本杀全品类通用
+    </div>
+  </div>
+
+</div><!-- side R end -->
+
+</div><!-- stage end -->
+
+<script>
+// ══ 活动倒计时 ══
+function tick(){
+  const end = new Date('2026-06-30T23:59:59');
+  const diff = Math.max(0, Math.floor((end - new Date()) / 1000));
+  document.getElementById('cd-d').textContent = String(Math.floor(diff/86400)).padStart(2,'0');
+  document.getElementById('cd-h').textContent = String(Math.floor(diff%86400/3600)).padStart(2,'0');
+  document.getElementById('cd-m').textContent = String(Math.floor(diff%3600/60)).padStart(2,'0');
+}
+setInterval(tick, 1000); tick();
+
+// ══ Toast 提示 ══
+function toast(msg){
+  const t = document.createElement('div');
+  t.style.cssText = 'position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(8px);background:rgba(26,18,0,0.92);border:1px solid rgba(255,194,0,0.35);color:#FFD84D;font-size:12px;padding:10px 18px;border-radius:8px;font-family:PingFang SC,system-ui,sans-serif;letter-spacing:1px;z-index:9999;white-space:nowrap;transition:all .25s;box-shadow:0 4px 20px rgba(255,150,0,0.25);opacity:0;';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  requestAnimationFrame(()=>{ t.style.opacity='1'; t.style.transform='translateX(-50%) translateY(0)'; });
+  setTimeout(()=>{ t.style.opacity='0'; t.style.transform='translateX(-50%) translateY(-8px)'; setTimeout(()=>t.remove(), 300); }, 2200);
+}
+
+// ══ 券包领取 ══
+let coupackGot = false;
+function getCoupack(){
+  if(coupackGot) return;
+  coupackGot = true;
+  const btn = document.getElementById('cpkBtn');
+  btn.textContent = '✅ 券包已领取！去使用';
+  btn.style.background = 'linear-gradient(135deg,#34C759,#2AAA4F)';
+  btn.style.boxShadow = '0 5px 18px rgba(52,199,89,0.3)';
+  btn.onclick = function(){ toast('🎫 前往我的优惠券使用 →'); };
+  [0,1,2].forEach((i, idx) => {
+    setTimeout(() => {
+      const item = document.getElementById('cpk'+i);
+      if(item){
+        item.querySelector('.cpk-r-btn').textContent = '✅ 已到账';
+        item.querySelector('.cpk-r-btn').style.cssText = 'flex-shrink:0;font-size:10px;font-weight:800;color:#34C759;border:1.5px solid #34C759;padding:4px 9px;border-radius:8px;background:rgba(52,199,89,0.07);white-space:nowrap;';
+        item.style.opacity = '0.85';
+      }
+    }, idx * 300);
+  });
+  document.getElementById('cpkNote').innerHTML = '🎉 领取成功！去我的优惠券查看 · 5.28–6.30有效';
+  toast('🎁 3张券包已全部发放到账户！');
+}
+
+// ══ 九宫格抽奖 ══
+const prizes = [
+  {ico:'🎫', name:'密室61元无门槛券', idx:0},
+  {ico:'💳', name:'美团卡88元', idx:1},
+  {ico:'🔋', name:'免费充电宝使用权', idx:2},
+  {ico:'🎟️', name:'密室10元优惠券', idx:3},
+  null, // center btn
+  {ico:'🍗', name:'KFC优惠券8元', idx:5},
+  {ico:'🎁', name:'六一限定纪念品', idx:6},
+  {ico:'😢', name:'很遗憾，未中奖', idx:7},
+  {ico:'☕', name:'咖啡兑换券1杯', idx:8}
+];
+// 按概率加权选结果（7=未中奖最高）
+const weights = [5,3,15,25,0,20,10,22,0]; // idx 4是按钮，8是咖啡低概率改用0暂排除
+const winPool = [0,0,0,0,0,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7];
+let lottRemain = 1;
+let lottRunning = false;
+
+function doLottery(){
+  if(lottRunning) return;
+  if(lottRemain <= 0){ toast('😅 今日次数已用完，明天再来~'); return; }
+  lottRunning = true;
+  const btn = document.getElementById('lotBtn');
+  btn.querySelector('.lot-name').innerHTML = '抽奖中<br>…';
+  const cells = document.querySelectorAll('#lotGrid .lot-cell:not(.center-btn)');
+  // 跑马灯动画
+  let count = 0;
+  const totalFrames = 28;
+  const order = [0,1,2,5,8,7,6,3]; // 顺时针顺序（不含中心）
+  let lightIdx = 0;
+  const anim = setInterval(()=>{
+    cells.forEach(c => c.classList.remove('highlight'));
+    const cellIdx = order[lightIdx % order.length];
+    cells[cellIdx].classList.add('highlight');
+    lightIdx++;
+    count++;
+    if(count >= totalFrames){
+      clearInterval(anim);
+      // 决定结果
+      const resultDataIdx = winPool[Math.floor(Math.random() * winPool.length)];
+      // 找到对应cell（data-idx）
+      cells.forEach(c => c.classList.remove('highlight'));
+      const winCell = document.querySelector('#lotGrid .lot-cell[data-idx="'+resultDataIdx+'"]');
+      if(winCell) winCell.classList.add('highlight');
+      // 弹出结果
+      setTimeout(()=>{
+        const p = prizes[resultDataIdx];
+        const isLose = resultDataIdx === 7;
+        document.getElementById('lotWinIco').textContent = p ? p.ico : '😢';
+        document.getElementById('lotWinT').textContent = isLose ? '很遗憾，未中奖' : '恭喜中奖！';
+        document.getElementById('lotWinSub').textContent = isLose ? '明天再来，好运在等你~' : (p ? p.name + ' 已发放至账户' : '奖品已发放');
+        document.getElementById('lotWin').classList.add('show');
+        lottRemain--;
+        document.getElementById('lotRemain').textContent = lottRemain;
+        btn.querySelector('.lot-name').innerHTML = lottRemain > 0 ? '立即<br>抽奖' : '已用完';
+        lottRunning = false;
+        if(lottRemain <= 0){
+          btn.style.opacity = '0.5';
+          btn.style.cursor = 'not-allowed';
+        }
+        if(!isLose) toast('🎉 ' + (p ? p.name : '奖品') + ' 已到账！');
+      }, 400);
+    }
+  }, count < 16 ? 80 : 120);
+}
+
+function closeWin(){
+  document.getElementById('lotWin').classList.remove('show');
+}
+
+// ══ 限时抢购倒计时 ══
+function flashTick(){
+  const now = new Date();
+  const h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+  const curSec = h*3600 + m*60 + s;
+  const sess = [10*3600, 16*3600]; // 10:00, 16:00
+  const sessDur = 30 * 60; // 每场抢购持续30分钟
+  // 判断当前是否在抢购中，或距离下一场的倒计时
+  let inFlash = false;
+  let nextSess = -1;
+  let diff = 0;
+  let activeIdx = -1;
+  for(let i=0;i<sess.length;i++){
+    if(curSec >= sess[i] && curSec < sess[i]+sessDur){
+      inFlash = true; activeIdx = i; break;
+    }
+  }
+  if(!inFlash){
+    // 找下一场
+    for(let i=0;i<sess.length;i++){
+      if(curSec < sess[i]){ nextSess = i; diff = sess[i]-curSec; break; }
+    }
+    if(nextSess < 0){ nextSess = 0; diff = (24*3600-curSec)+sess[0]; } // 明天10点
+  }
+  // 更新场次标签
+  const s0 = document.getElementById('sess0'), s1 = document.getElementById('sess1');
+  const s0s = document.getElementById('sess0s'), s1s = document.getElementById('sess1s');
+  if(inFlash){
+    if(activeIdx===0){ s0.classList.add('active'); s1.classList.remove('active'); s0s.textContent='抢购中 🔥'; s1s.textContent='下午场'; }
+    else { s1.classList.add('active'); s0.classList.remove('active'); s1s.textContent='抢购中 🔥'; s0s.textContent='上午场已结束'; }
+  } else {
+    s0.classList.remove('active'); s1.classList.remove('active');
+    if(nextSess===0){ s0.classList.add('active'); s0s.textContent='即将开抢'; s1s.textContent='下午场'; }
+    else { s1.classList.add('active'); s1s.textContent='即将开抢'; s0s.textContent='上午场已结束'; }
+  }
+  // 倒计时显示
+  const dh = Math.floor(diff/3600), dm = Math.floor(diff%3600/60), ds = diff%60;
+  document.getElementById('fc-h').textContent = String(dh).padStart(2,'0');
+  document.getElementById('fc-m').textContent = String(dm).padStart(2,'0');
+  document.getElementById('fc-s').textContent = String(ds).padStart(2,'0');
+  // 按钮状态
+  const fbtn = document.getElementById('flashBtn');
+  if(inFlash){
+    fbtn.textContent = '⚡ 立即抢购';
+    fbtn.className = 'flash-btn';
+  } else {
+    fbtn.textContent = '⏰ 距开抢 ' + String(dh).padStart(2,'0') + ':' + String(dm).padStart(2,'0') + ':' + String(ds).padStart(2,'0');
+    fbtn.className = 'flash-btn waiting';
+  }
+  // 库存模拟：每10秒随机减少
+  if(Math.random() < 0.03){
+    const stockEl = document.getElementById('flashStock');
+    const barEl = document.getElementById('flashBar');
+    let cur = parseInt(stockEl.textContent) || 247;
+    cur = Math.max(0, cur - Math.floor(Math.random()*3+1));
+    stockEl.textContent = cur;
+    barEl.style.width = (cur/1000*100).toFixed(1)+'%';
+  }
+}
+setInterval(flashTick, 1000); flashTick();
+
+function doFlash(){
+  const fbtn = document.getElementById('flashBtn');
+  if(fbtn.classList.contains('waiting')){ toast('⏰ 还未到抢购时间，请准时蹲守！'); return; }
+  if(fbtn.classList.contains('sold')){ toast('😅 本场已售罄，下次早点来~'); return; }
+  fbtn.textContent = '✅ 抢到了！券已到账';
+  fbtn.className = 'flash-btn';
+  fbtn.style.background = '#34C759';
+  fbtn.style.color = '#fff';
+  fbtn.onclick = function(){ toast('🎫 去我的优惠券使用 →'); };
+  const stock = parseInt(document.getElementById('flashStock').textContent) || 1;
+  document.getElementById('flashStock').textContent = Math.max(0, stock-1);
+  document.getElementById('flashBar').style.width = Math.max(0,(stock-1)/1000*100).toFixed(1)+'%';
+  toast('🎉 30元满30减30券已发放至账户！');
+}
+
+// ══ 滚动入场动画 ══
+const sc = document.getElementById('sc');
+document.querySelectorAll('.brand,.coupack,.lottery,.sitem,.cfeat,.art,.flash-coup').forEach((el, i)=>{
+  el.style.cssText += ';opacity:0;transform:translateY(12px);transition:opacity .4s ease '+i*.04+'s,transform .4s ease '+i*.04+'s';
+  const ob = new IntersectionObserver(e=>{
+    if(e[0].isIntersecting){ el.style.opacity='1'; el.style.transform='translateY(0)'; ob.disconnect(); }
+  }, {threshold:0.1, root:sc});
+  ob.observe(el);
+});
+</script>
+</body>
+</html>
+
